@@ -1,0 +1,36 @@
+# ============================================================
+# Ragent 练习工程 - 最小可启动配置
+# ============================================================
+# 当前这份配置「禁用」了所有中间件自动连接，目的是让你第一次就能
+# 用  ./mvnw -pl bootstrap spring-boot:run  空跑起来，看到
+# "Started RagentApplication"，建立"环境通了"的信心。
+#
+# 跟着《01-环境搭建与项目启动.md》学习时，你会：
+#   1. 用 Docker 起 PostgreSQL / Redis / RocketMQ
+#   2. 把下面 exclude 的自动配置逐个删掉、换成真实连接配置
+#   3. 参考原项目 bootstrap/src/main/resources/application.yaml 填真实值
+#      （记住：API Key 用环境变量，别明文写进文件——见 01 篇安全提醒）
+# ============================================================
+
+server:
+  port: 9090
+  servlet:
+    context-path: /api/ragent
+
+spring:
+  application:
+    name: ragent-practice
+  # 临时禁用中间件自动装配，让空壳能启动。
+  # 学到对应章节时，把下面这些 exclude 逐行删掉，并补上真实连接配置。
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.redisson.spring.starter.RedissonAutoConfigurationV2
+
+# 提示：真实配置请对照原项目 application.yaml，按学习进度逐步接入：
+#   datasource（PostgreSQL）→ 学到 02/08 篇
+#   redis / redisson        → 学到 05/06 篇
+#   rocketmq                → 学到 12 篇
+#   milvus / rag / ai       → 学到 11/15 篇
+#   sa-token                → 学到 07 篇
