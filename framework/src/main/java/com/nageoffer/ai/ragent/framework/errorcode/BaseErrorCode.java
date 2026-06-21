@@ -1,0 +1,49 @@
+package com.nageoffer.ai.ragent.framework.errorcode;
+
+/**
+ * 阿里 A/B/C 错误码规范
+ */
+public enum BaseErrorCode implements IErrorCode {
+    // ===== A 类：用户端错误(Client)=====
+    CLIENT_ERROR("A000001", "用户端错误"),
+    USE_REGTSTER_ERROR("A000100", "用户端错误"),
+    USER_NAME_VERIFY_ERROR("A000110", "用户名校验失败"),
+    USER_NAME_EXIST_ERROR("A000111", "用户已存在"),
+    USER_NAME_SENSITIVE_ERROR("A000112", "用户名包含敏感词"),
+    USER_NAME_SPECIAL_CHARACTER_ERROR("A000113", "用户名包含特殊字符"),
+    PASSWORD_VERIFY_ERROR("A000120", "密码校验失败"),
+    PASSWORD_SHORT_ERROR("A000121", "密码长度不够"),
+    PHONE_VERIFY_ERROR("A000151", "手机格式校验失败"),
+    IDEMPOTENT_TOKEN_NULL_ERROR("A000200", "幂等Token为空"),
+    IDEMPOTENT_TOKEN_DELETE_ERROR("A000201", "幂等Token已被使用或失效"),
+    SEARCH_AMOUNT_EXCEEDS_LIMIT("A000300", "查询数据量超过最大限制"),
+
+    // ...
+
+    // ===== B 类：系统执行错误 (Service) =====
+    SERVICE_ERROR("B000001", "系统执行错误"),
+    SERVICE_TIMEOUT_ERROR("B000100", "系统执行超时"),
+
+    // ===== C 类：第三方服务错误 (Remote) =====
+    REMOTE_ERROR("C000001", "调用第三方服务出错");
+
+
+    private final String code;
+    private final String message;
+
+    // 枚举构造器：每个枚举类型带 code 和 message
+    BaseErrorCode(String code, String message){
+        this.code = code;
+        this.message = message;
+    }
+
+    @Override
+    public String code() {
+        return code;
+    }
+
+    @Override
+    public String message() {
+        return message;
+    }
+}
