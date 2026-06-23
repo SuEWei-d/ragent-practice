@@ -1,0 +1,60 @@
+package com.nageoffer.ai.ragent.user.config;
+
+import cn.dev33.satoken.stp.StpInterface;
+import cn.hutool.core.util.StrUtil;
+import com.nageoffer.ai.ragent.user.dao.entity.UserDO;
+import com.nageoffer.ai.ragent.user.dao.mapper.UserMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Sa-Token 权限认证接口实现类
+ * 用于实现 Sa-Token 框架的权限和角色验证逻辑
+ */
+@Component
+@RequiredArgsConstructor
+public class SaTokenStpInterfaceImpl implements StpInterface {
+
+    /**
+     * 用户数据访问层
+     */
+    private final UserMapper userMapper;
+
+    /**
+     * 获取用户权限列表
+     * @param loginId
+     * @param loginType
+     * @return 权限列表（当前实现返回空列表）
+     */
+    public List<String> getPermissionList(Object loginId, String loginType){
+        return Collections.emptyList();
+    }
+
+    /**
+     * 获取用户角色列表
+     * @param loginId
+     * @param loginType
+     * @return
+     */
+    public List<String> getRoleList(Object loginId, String loginType){
+        if (loginId == null) {
+            return Collections.emptyList();
+        }
+
+        String loginIdStr = loginId.toString();
+        if (!StrUtil.isNumeric(loginIdStr)) {
+            return Collections.emptyList();
+        }
+
+        UserDO user = userMapper.selectById(loginIdStr);
+        if (user == null || StrUtil.isBlank(user.getRole())) {
+            return Collections.emptyList();
+        }
+
+        return List.of(user.getRole());
+    }
+
+}

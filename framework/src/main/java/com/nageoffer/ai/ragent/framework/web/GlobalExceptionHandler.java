@@ -104,6 +104,12 @@ public class GlobalExceptionHandler {
         return Results.failure(BaseErrorCode.CLIENT_ERROR.code(), "权限不足");
     }
 
+    /**
+     * 拦截文件上传大小超限异常
+     * @param request
+     * @param ex
+     * @return
+     */
     @ExceptionHandler(value = MaxUploadSizeExceededException.class)
     public Result<Void> maxUploadSizeExceededException(HttpServletRequest request, MaxUploadSizeExceededException ex){
         log.warn("[{}] {} [upload] 文件上传大小超限: {}", request.getMethod(), getUrl(request), ex.getMessage());

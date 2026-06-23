@@ -20,6 +20,14 @@ server:
 spring:
   application:
     name: ragent-practice
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+
+
   # 临时禁用中间件自动装配，让空壳能启动。
   # 学到对应章节时，把下面这些 exclude 逐行删掉，并补上真实连接配置。
   autoconfigure:
@@ -34,3 +42,34 @@ spring:
 #   rocketmq                → 学到 12 篇
 #   milvus / rag / ai       → 学到 11/15 篇
 #   sa-token                → 学到 07 篇
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    type: com.zaxxer.hikari.util.DriverDataSource
+    username: postgres
+    password: postgres
+    url: jdbc:postgresql://192.168.177.6:5432/ragent?client_encoding=UTF8
+    hikari:
+      connection-timeout: 5000 # 客户端等待连接毫秒数
+      idle-timeout: 600000 # 存活时间
+      max-lifetime: 1800000 # 30 分钟
+      maximum-pool-size: 10 # 10 个连接
+      minimum-idle: 5 # 5 个空闲连接
+      pool-name: RagentHikariPool # 连接池名
+
+  data:
+    redis:
+      host: 192.168.177.6
+      port: 6380
+      password: 123456
+
+
+sa-token:
+  token-name: Authorization
+  timeout: 2592000 # 30 天
+  is-concurrent: true # 允许多端登录
+  is-share: false # 不共享
+  token-style: simple-uuid
+  is-log: false
+  is-print: false
+
